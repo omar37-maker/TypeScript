@@ -1,0 +1,148 @@
+
+<div style="padding:0.5rem 0">
+
+  <div style="margin-bottom:8px">
+    <span style="font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-tertiary)">Part B – UML Class Diagram</span>
+  </div>
+
+  <div id="uml-diagram" style="overflow-x:auto;border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:8px;min-height:120px"></div>
+
+  <div style="margin-top:16px;padding:12px 16px;border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)">
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase">Relationship legend</div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-text-secondary)">
+        <svg width="52" height="16" style="flex-shrink:0">
+          <line x1="2" y1="8" x2="34" y2="8" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="34,3 50,8 34,13" fill="var(--color-background-primary)" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <div style="font-weight:500;color:var(--color-text-primary)">Inheritance</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary)">Admin extends User</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-text-secondary)">
+        <svg width="52" height="16" style="flex-shrink:0">
+          <line x1="2" y1="8" x2="38" y2="8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M36 4 L50 8 L36 12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <div style="font-weight:500;color:var(--color-text-primary)">Association</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary)">Note → User (author)</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-text-secondary)">
+        <svg width="52" height="16" style="flex-shrink:0">
+          <polygon points="2,8 8,3 14,8 8,13" fill="var(--color-background-primary)" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="14" y1="8" x2="50" y2="8" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <div style="font-weight:500;color:var(--color-text-primary)">Aggregation</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary)">User ◇── NoteBook</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-text-secondary)">
+        <svg width="52" height="16" style="flex-shrink:0">
+          <polygon points="2,8 8,3 14,8 8,13" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="14" y1="8" x2="50" y2="8" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <div style="font-weight:500;color:var(--color-text-primary)">Composition</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary)">NoteBook ◆── Note</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", system-ui, sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", system-ui, sans-serif',
+    lineColor:       dark ? '#9c9a92' : '#6b6963',
+    textColor:       dark ? '#c2c0b6' : '#2c2c2a',
+    classText:       dark ? '#c2c0b6' : '#2c2c2a',
+    primaryColor:    dark ? '#3C3489' : '#EEEDFE',
+    primaryBorderColor: dark ? '#534AB7' : '#AFA9EC',
+    primaryTextColor: dark ? '#CECBF6' : '#26215C',
+    secondaryColor:  dark ? '#085041' : '#E1F5EE',
+    tertiaryColor:   dark ? '#3d3d3a' : '#F1EFE8',
+    noteBkgColor:    dark ? '#444441' : '#F1EFE8',
+    noteTextColor:   dark ? '#c2c0b6' : '#2c2c2a',
+    edgeLabelBackground: dark ? '#2c2c2a' : '#ffffff',
+  },
+});
+
+const diagram = `classDiagram
+  class User {
+    +id : number
+    +name : string
+    +email : string
+    -password : string
+    #phone : string
+    -age : number
+    +displayInfo()
+    +addNotebook(notebook)
+    +removeNotebook(notebook)
+  }
+  class Admin {
+    +adminLevel : number
+    +manageNote(note, action)
+    +displayInfo()
+  }
+  class Note {
+    +id : number
+    +title : string
+    +content : string
+    +userId : User
+    +preview() string
+  }
+  class NoteBook {
+    +id : number
+    +title : string
+    -notes : Note[]
+    +addNote(note)
+    +removeNote(noteId)
+    +getNotes() Note[]
+    +displayNotes()
+  }
+  class Storage~T~ {
+    -items : T[]
+    +addItem(item)
+    +removeItem(item)
+    +getAllItems() T[]
+  }
+
+  User <|-- Admin : Inheritance
+  Note --> User : Association
+  User o-- NoteBook : Aggregation
+  NoteBook *-- Note : Composition
+`;
+
+try {
+  const { svg } = await mermaid.render('class-diagram-svg', diagram);
+  const el = document.getElementById('uml-diagram');
+  el.innerHTML = svg;
+  const svgEl = el.querySelector('svg');
+  if (svgEl) {
+    svgEl.style.maxWidth = '100%';
+    svgEl.style.height = 'auto';
+    svgEl.removeAttribute('height');
+  }
+} catch(e) {
+  document.getElementById('uml-diagram').innerHTML =
+    '<p style="color:var(--color-text-danger);font-size:13px;padding:16px">Diagram failed to render: ' + e.message + '</p>';
+}
+</script>
